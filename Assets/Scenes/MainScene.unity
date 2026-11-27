@@ -1080,8 +1080,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1362a6f246ef33c4b8026f18165a058d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animalFeroz:
-  - {fileID: -3851856228236618430, guid: 576a3418da346064087ebbcb851f0fe3, type: 3}
+  animalFerozSprites:
+  - {fileID: 7833792155527226927, guid: a99c5f0e2d3a91d44b54b3c096ed14d1, type: 3}
+  - {fileID: -2493013052628761945, guid: a99c5f0e2d3a91d44b54b3c096ed14d1, type: 3}
+  - {fileID: -443646046154143469, guid: a99c5f0e2d3a91d44b54b3c096ed14d1, type: 3}
+  - {fileID: 8380047892141429049, guid: a99c5f0e2d3a91d44b54b3c096ed14d1, type: 3}
+  - {fileID: 2723556601688083700, guid: a99c5f0e2d3a91d44b54b3c096ed14d1, type: 3}
+  - {fileID: 7828643251841261453, guid: a99c5f0e2d3a91d44b54b3c096ed14d1, type: 3}
+  PedraSprites:
+  - {fileID: 7993226192171062642, guid: e3562c32fc1a80249b1afbd06c3a83d8, type: 3}
+  - {fileID: -6208871956201336508, guid: e3562c32fc1a80249b1afbd06c3a83d8, type: 3}
+  - {fileID: 3789056811740886884, guid: e3562c32fc1a80249b1afbd06c3a83d8, type: 3}
+  AbismoSprites:
+  - {fileID: 72688883556685953, guid: 8ab3c08e718b17046bfd1901fc3bcba7, type: 3}
+  - {fileID: 4799455119867639024, guid: 8ab3c08e718b17046bfd1901fc3bcba7, type: 3}
+  - {fileID: 3605143871201030528, guid: 8ab3c08e718b17046bfd1901fc3bcba7, type: 3}
+  CaminhosSprites:
+  - {fileID: -9209857532278915477, guid: de2637125e8bb5e42b299c0d10b49ed1, type: 3}
+  - {fileID: 9197549018814312588, guid: de2637125e8bb5e42b299c0d10b49ed1, type: 3}
+  - {fileID: 2217480934679757617, guid: de2637125e8bb5e42b299c0d10b49ed1, type: 3}
+  - {fileID: -4390638263235992753, guid: de2637125e8bb5e42b299c0d10b49ed1, type: 3}
+  - {fileID: -738820255358612690, guid: de2637125e8bb5e42b299c0d10b49ed1, type: 3}
+  - {fileID: -8057129476128178505, guid: de2637125e8bb5e42b299c0d10b49ed1, type: 3}
 --- !u!1 &483031510
 GameObject:
   m_ObjectHideFlags: 0
@@ -1653,8 +1673,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 3.1, y: -160}
-  m_SizeDelta: {x: 1500, y: 500}
+  m_AnchoredPosition: {x: 0.000038146973, y: -160}
+  m_SizeDelta: {x: 1080, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &877545171
 MonoBehaviour:
@@ -1677,7 +1697,7 @@ MonoBehaviour:
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 210, y: 94}
-  m_Spacing: {x: 0, y: 0}
+  m_Spacing: {x: 100, y: 75}
   m_Constraint: 0
   m_ConstraintCount: 2
 --- !u!1 &1205629245
