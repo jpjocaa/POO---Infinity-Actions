@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using System.Collections;
 using OpcoesDeEvento = EventsEnum.OpcoesDeEvento;
 
 //Olha, eu deixei umas partes comentadas para vocês entenderem a minha logica blz? "" Algumas "" 
@@ -18,6 +19,7 @@ public class GameManager : MonoBehaviour
     ConfigButtons editarBotao = new();
 
     [SerializeField] private ButtonImages images;
+    [SerializeField] private PlayerAnimations playerAnimations;
 
     //preguiçaaa
     string direcaoEscolhida ;
@@ -89,9 +91,16 @@ public class GameManager : MonoBehaviour
     }
 
     // botões de direção
-    public void Andar(string textoDaDirecao)
+    public void Andar(string textoDaDirecao, string Direcao, string NomeAnimacao)
     {
+        EsconderBotoes();
         direcaoEscolhida = textoDaDirecao;
+        StartCoroutine(DirectionRoutine(Direcao, NomeAnimacao));
+    }
+
+    private IEnumerator DirectionRoutine(string direcao, string StateName)
+    {
+        yield return StartCoroutine(playerAnimations.AnimationRoutine(direcao, StateName));
         SortearEvento();
     }
 
