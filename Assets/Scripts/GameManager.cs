@@ -19,7 +19,11 @@ public class GameManager : MonoBehaviour
     ConfigButtons editarBotao = new();
 
     [SerializeField] private ButtonImages images;
-    [SerializeField] private PlayerAnimations playerAnimations;
+    public PlayerAnimations playerAnimations;
+
+
+    public AnimationManager AnimalManager;
+    public AnimationManager PedraManager;
 
     //preguiçaaa
     string direcaoEscolhida ;

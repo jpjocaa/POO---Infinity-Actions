@@ -6,7 +6,7 @@ public class Eventos //QUE SCRIPT GRANDEEEE. Mas relaxa que a maioria é texto e
     ConfigButtons editarBotao = new();
     //temos dois botões : o de sucesso (calcula o sucesso, ava) e o normal (configurarbotao), que serve para seguir em frente
     //Nota: Eu descobri da pior forma que usar while na Unity n dá certo... não tentem fazer isso, de verdade.
-
+    private AnimationManager AniManager;
 
 
     public void EventoBoaVindas(TMP_Text mensagem, Button[] botoes, GameManager manager, ButtonImages images)
@@ -24,22 +24,22 @@ public class Eventos //QUE SCRIPT GRANDEEEE. Mas relaxa que a maioria é texto e
         string falha = "O personagem foi pego pelo animal feroz!";
 
         //índice, texto,limite, bônus (só tem para o animal feroz), texto de sucesso, texto de falha
-        editarBotao.ConfigurarBotaoDeSucesso(0, "",             80,  0, sucesso, falha, botoes, manager);
+        editarBotao.ConfigurarBotaoDeSucesso(0, "",             80,  0, sucesso, falha, "Testeee", "AnimalTeste", botoes, manager, manager.AnimalManager);
         editarBotao.CustomizarBotao(0, images.animalFerozSprites[0], botoes);
 
-        editarBotao.ConfigurarBotaoDeSucesso(1, "",           60,  0, sucesso, falha, botoes, manager);
+        editarBotao.ConfigurarBotaoDeSucesso(1, "",           60,  0, sucesso, falha,"Testeee", "AnimalTeste", botoes, manager, manager.AnimalManager);
         editarBotao.CustomizarBotao(1, images.animalFerozSprites[1],botoes);
 
-        editarBotao.ConfigurarBotaoDeSucesso(2, "",                40,  0, sucesso, falha, botoes, manager);
+        editarBotao.ConfigurarBotaoDeSucesso(2, "",                40,  0, sucesso, falha, "Testeee", "AnimalTeste", botoes, manager, manager.AnimalManager);
         editarBotao.CustomizarBotao(2, images.animalFerozSprites[2],botoes);
 
-        editarBotao.ConfigurarBotaoDeSucesso(3, "",       100, 10, sucesso, falha, botoes, manager);
+        editarBotao.ConfigurarBotaoDeSucesso(3, "",       100, 10, sucesso, falha, "Testeee", "AnimalTeste", botoes, manager, manager.AnimalManager);
         editarBotao.CustomizarBotao(3, images.animalFerozSprites[3],botoes);
 
-        editarBotao.ConfigurarBotaoDeSucesso(4, "",                   90,  0, sucesso, falha, botoes, manager);
+        editarBotao.ConfigurarBotaoDeSucesso(4, "",                   90,  0, sucesso, falha,"Testeee", "AnimalTeste", botoes, manager, manager.AnimalManager);
         editarBotao.CustomizarBotao(4, images.animalFerozSprites[4],botoes);
 
-        editarBotao.ConfigurarBotaoDeSucesso(5, "",      40,  0, sucesso, falha, botoes, manager);
+        editarBotao.ConfigurarBotaoDeSucesso(5, "",      40,  0, sucesso, falha,"Testeee", "AnimalTeste", botoes, manager, manager.AnimalManager);
         editarBotao.CustomizarBotao(5, images.animalFerozSprites[5],botoes);
     }
 
@@ -52,7 +52,7 @@ public class Eventos //QUE SCRIPT GRANDEEEE. Mas relaxa que a maioria é texto e
         string sucesso = "Tirei a sorte grande! É OUROOOOOOOO!";
         string falha = "A pedra era na verdade um bicho venenoso, e você morreu! ops...";
 
-        editarBotao.ConfigurarBotaoDeSucesso(0, "", 100, 0, sucesso, falha, botoes, manager);
+        editarBotao.ConfigurarBotaoDeSucesso(0, "", 100, 0, sucesso, falha, "Falhou", "Stone_Suprise", botoes, manager, manager.PedraManager);
         editarBotao.CustomizarBotao(0 , images.PedraSprites[0], botoes);
 
         editarBotao.ConfigurarBotao(1, "",() => manager.MostrarResultado("Realmente, é melhor guardar e analisar quando tiver ferramentas melhores."), botoes);
@@ -68,10 +68,10 @@ public class Eventos //QUE SCRIPT GRANDEEEE. Mas relaxa que a maioria é texto e
     {
         mensagem.text = manager.TextoDeDirecao + "Ufá! Que bom que parei antes de cair no abismo.\nO que faço agora?";
 
-        editarBotao.ConfigurarBotaoDeSucesso(0, "", 30, 0,"Quase que tudo acaba, por pouco não escorreguei e caí...","O personagem caiu tentando descer...", botoes, manager);
+        editarBotao.ConfigurarBotaoDeSucesso(0, "", 30, 0,"Quase que tudo acaba, por pouco não escorreguei e caí...","O personagem caiu tentando descer...", "Testeee", "AnimalTeste" , botoes, manager, manager.AnimalManager);
         editarBotao.CustomizarBotao(0 , images.AbismoSprites[0], botoes);
 
-        editarBotao.ConfigurarBotaoDeSucesso(1, "", 40, 0,"Essa foi por pouco, nunca vou ser louco desse jeito...", "O personagem até TENTOU, mas caiu no abismo...", botoes, manager);
+        editarBotao.ConfigurarBotaoDeSucesso(1, "", 40, 0,"Essa foi por pouco, nunca vou ser louco desse jeito...", "O personagem até TENTOU, mas caiu no abismo...", "Testeee", "AnimalTeste", botoes, manager, manager.AnimalManager);
         editarBotao.CustomizarBotao(1 , images.AbismoSprites[1], botoes);
 
 

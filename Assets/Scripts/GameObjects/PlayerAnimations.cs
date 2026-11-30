@@ -10,14 +10,22 @@ public class PlayerAnimations : MonoBehaviour
     void Start()
     {
         playerAnimator = GetComponent<Animator>();
+        
     }
 
 
     public IEnumerator AnimationRoutine(string DirectionText, string StateName)
     {
+
+        Debug.Log("Coroutine começou");
+
         playerAnimator.SetBool(DirectionText, true);
 
         yield return null;
+
+        Debug.Log("Bool ativado: " + DirectionText  );
+
+
 
         while (!playerAnimator.GetCurrentAnimatorStateInfo(0).IsName(StateName)) //Peguei a logica de um codigo de DJW passado que eu fiz, do 2 bimestre.
         {
@@ -30,5 +38,6 @@ public class PlayerAnimations : MonoBehaviour
             yield return null;
         }
        playerAnimator.SetBool($"{DirectionText}", false);
+       Debug.Log("Deu certo");
     }
 }

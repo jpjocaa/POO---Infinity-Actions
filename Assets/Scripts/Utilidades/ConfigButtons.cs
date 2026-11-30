@@ -30,9 +30,9 @@ public class ConfigButtons //Essa classe , como o nome diz, é só para configur
     }
 
     //Muitos parametros. Espero que vcs entendam, to com preguiça.
-    public void ConfigurarBotaoDeSucesso(int indice, string texto, int limite, int bonus, string msgSucesso, string msgFalha, Button[] botoes, GameManager manager)
+    public void ConfigurarBotaoDeSucesso(int indice, string texto, int limite, int bonus, string msgSucesso, string msgFalha, string Bool, string Animation, Button[] botoes, GameManager manager, AnimationManager Animanager)
     {
-        ConfigurarBotao(indice, texto,() => opcoesDeEventos.ResolverAcao(manager, limite, bonus, msgSucesso, msgFalha), botoes);
+        ConfigurarBotao(indice, texto,() => opcoesDeEventos.ResolverAcao(manager, limite, bonus, msgSucesso, msgFalha,          Bool, Animation, Animanager), botoes);
     }
 
 
