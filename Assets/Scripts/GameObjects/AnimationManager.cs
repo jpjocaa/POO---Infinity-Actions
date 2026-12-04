@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System.Collections;
 
@@ -5,57 +6,88 @@ public class AnimationManager : MonoBehaviour
 {
     public Animator _animator;
     private SpriteRenderer sprite;
-    private Vector2 OGcoordinates;
+    private Vector3 OGcoordinates;
     private Quaternion OGrotation;
 
-    void Start()
+    private bool isAnimating;
+
+    void Awake()
     {
-        _animator = GetComponent<Animator>();
+        if (_animator == null)
+            _animator = GetComponent<Animator>();
+
         sprite = GetComponent<SpriteRenderer>();
-        sprite.enabled = false;
+
         OGcoordinates = transform.position;
         OGrotation = transform.rotation;
+
+        if (sprite != null)
+            sprite.enabled = false;
+    }
+
+    public void PlayAnimation(string BoolName, string AnimationName)
+    {
+        if (!isAnimating)
+            StartCoroutine(AnimateAndWait(BoolName, AnimationName));
     }
 
     public IEnumerator AnimateAndWait(string BoolName, string AnimationName)
     {
-        Debug.Log("1 - Entrou na Coroutine");
+        if (_animator == null || sprite == null)
+        {
+            Debug.LogError($"Componentes faltando em {gameObject.name}");
+            yield break;
+        }
 
+        isAnimating = true;
         sprite.enabled = true;
 
         _animator.SetBool(BoolName, true);
 
-        Debug.Log("2 - Bool ativado");
+        float timeout = 5f;
+        float timer = 0f;
 
         yield return null;
 
-        Debug.Log("3 - Passou do primeiro yield");
-
         while (!_animator.GetCurrentAnimatorStateInfo(0).IsName(AnimationName))
         {
+            timer += Time.deltaTime;
+
+            if (timer >= timeout)
+            {
+                Debug.LogWarning($"Estado {AnimationName} não foi encontrado em {gameObject.name}");
+                break;
+            }
+
             yield return null;
         }
 
-        Debug.Log("4 - Entrou na animação");
+        timer = 0f;
 
         while (_animator.GetCurrentAnimatorStateInfo(0).IsName(AnimationName) &&
-            _animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+               _animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
         {
+            timer += Time.deltaTime;
+
+            if (timer >= timeout)
+                break;
+
             yield return null;
         }
-
-        Debug.Log("5 - Animação terminou");
 
         _animator.SetBool(BoolName, false);
 
         Return();
+
+        isAnimating = false;
     }
 
     private void Return()
     {
-        sprite.enabled = false;
+        if (sprite != null)
+            sprite.enabled = false;
+
         transform.position = OGcoordinates;
         transform.rotation = OGrotation;
     }
-   
 }

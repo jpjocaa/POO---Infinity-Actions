@@ -18,12 +18,17 @@ public class GameManager : MonoBehaviour
     Directions directions = new();
     ConfigButtons editarBotao = new();
 
+
     [SerializeField] private ButtonImages images;
     public PlayerAnimations playerAnimations;
 
 
     public AnimationManager AnimalManager;
     public AnimationManager PedraManager;
+
+    [SerializeField] private GameObject lupa;
+
+    private SpriteRenderer Lupasr;
 
     //preguiçaaa
     string direcaoEscolhida ;
@@ -36,6 +41,11 @@ public class GameManager : MonoBehaviour
 
     void Start()    //primeiro a rodar
     {
+        if(lupa != null)
+        {
+            Lupasr = lupa.GetComponent<SpriteRenderer>();
+
+        }
         ConfigurarEvento(OpcoesDeEvento.Boasvindas); //vamos começar com o boas vindas né.
     }
 
@@ -50,6 +60,7 @@ public class GameManager : MonoBehaviour
                 break;
 
             case OpcoesDeEvento.PedraMisteriosa:
+                StartCoroutine(MostarObjeto(this.Lupasr));
                 events.PedraMisteriosa(mensagem, botoes, this,images);
                 break;
 
@@ -77,6 +88,15 @@ public class GameManager : MonoBehaviour
         {
             botao.gameObject.SetActive(false);
         }
+    }
+
+    IEnumerator MostarObjeto(SpriteRenderer sr)
+    {
+        sr.enabled = true;
+
+        yield return new WaitForSeconds(1);
+
+        sr.enabled = false;
     }
 
     // Botão para zerar todas as estatisticas.
