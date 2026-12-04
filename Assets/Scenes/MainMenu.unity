@@ -1200,6 +1200,10 @@ MonoBehaviour:
   - {fileID: 929081026760846513, guid: a68f49a154cfb4d44892f118333e1bd4, type: 3}
   - {fileID: 5961513137960427181, guid: 821a591e8ad6e5b4681d26ad9bb179bc, type: 3}
   - {fileID: 3941333648066722895, guid: 2550df1d1075d904d9aabf18a5be6b63, type: 3}
+  - {fileID: 3997683445822545789, guid: bbf64ce27ff607645863fc9734bfe0b8, type: 3}
+  - {fileID: 6139176296275450649, guid: 34ca74d84cc11bb498c4e1e8f3fb8a05, type: 3}
+  - {fileID: 21300000, guid: 162a4b46ddb53684f97e5ff911c020a8, type: 3}
+  - {fileID: 2985268840789682334, guid: 8e7574676b0179e4aa66e3d2f86e5a99, type: 3}
   fundo: {fileID: 1195925176}
 --- !u!114 &1195925176
 MonoBehaviour:
